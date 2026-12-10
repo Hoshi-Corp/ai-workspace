@@ -44,6 +44,6 @@ Check the latest actions by Canadian Prime Minister Mark Carney and his governme
 
 ## Notes
 - Restaurant Curator definition recorded on 2026-09-28 from the source conversation. Full Tasks-settings sync remains pending.
-- Restaurant Curator prompt updated 2026-12-10 to the inbox-handoff version supplied by the user (schedule unchanged).
+- Restaurant Curator prompt updated 2026-12-10 to the inbox-handoff version supplied by the user, with the earlier curation rules added back (schedule unchanged). The live ChatGPT task must be updated to match.
 - Ottawa Event Curator synced on 2026-09-28 from the user’s current task definition; prompt updated 2026-12-10 to the inbox-handoff version supplied by the user (schedule unchanged).
 - Carney Daily Brief synced on 2026-09-28 from the supplied task definition.
