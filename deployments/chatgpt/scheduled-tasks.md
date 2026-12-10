@@ -32,17 +32,18 @@ Check the latest actions by Canadian Prime Minister Mark Carney and his governme
 
 ### Ottawa Event Curator
 - **Schedule:** Daily at approximately 9:00 AM, timezone `America/Toronto`; flexible schedule with `BYHOUR=9` (no fixed minute specified).
-- **Purpose:** Curate Ottawa concerts, festivals, and notable events, plus Japanese-artist events in the Toronto and Montreal regions, emphasizing presales and meaningful new announcements or changes.
+- **Purpose:** Curate Ottawa concerts, festivals and notable events, with dedicated discovery of Japanese cultural events in Ottawa and Japanese artists/events in Toronto and Montréal; emphasizes presales and meaningful changes. Hands off a JSON batch to the `curator-inbox` branch of `Hoshi-Corp/masaru-obsidian` for the Actions publisher.
 - **Definition:** [Ottawa Event Curator workflow](../../workflows/ottawa-event-curator/README.md) · [Full task prompt](../../workflows/ottawa-event-curator/prompt.md)
 - **Notes:** Schedule and prompt recorded from the user's current task definition. Local time follows Toronto daylight-saving changes.
 
 ### Restaurant Curator
 - **Schedule:** Weekly, every Thursday. Time of day and timezone were not specified in the source conversation.
-- **Purpose:** Curate a selective set of culturally distinctive restaurants and food experiences, primarily in Ottawa and secondarily along the Toronto–Montreal corridor.
+- **Purpose:** Curate a selective set of culturally distinctive restaurants and food experiences, primarily in Ottawa and secondarily along the Toronto–Montreal corridor. Hands off a JSON batch to the `curator-inbox` branch of `Hoshi-Corp/masaru-obsidian` for the Actions publisher.
 - **Definition:** [Workflow overview](../../workflows/restaurant-curator/README.md) · [Full task prompt](../../workflows/restaurant-curator/prompt.md)
-- **Notes:** Preserved from the user's existing scheduled task in [Curate Ottawa Restaurants](https://chatgpt.com/c/6a9c8ed5-9c00-83e9-bf15-93aab586dd79). Recorded from the conversation on 2026-09-28; live task settings have not been independently verified. Regional depth and experiences such as Filipino Kamayan set the bar; exclude Ottawa Chinatown Night Market as a food discovery.
+- **Notes:** Preserved from the user's existing scheduled task in [Curate Ottawa Restaurants](https://chatgpt.com/c/6a9c8ed5-9c00-83e9-bf15-93aab586dd79). Recorded from the conversation on 2026-09-28; live task settings have not been independently verified. Standing feedback: Lola's Kamayan visited and loved; Tehran Persian Cafe good but not the user's preferred Persian restaurant; Ottawa Chinatown Night Market visited repeatedly and disliked.
 
 ## Notes
 - Restaurant Curator definition recorded on 2026-09-28 from the source conversation. Full Tasks-settings sync remains pending.
-- Ottawa Event Curator synced on 2026-09-28 from the user’s current task definition.
+- Restaurant Curator prompt updated 2026-12-10 to the inbox-handoff version supplied by the user, with the earlier curation rules added back (schedule unchanged). The live ChatGPT task must be updated to match.
+- Ottawa Event Curator synced on 2026-09-28 from the user’s current task definition; prompt updated 2026-12-10 to the inbox-handoff version supplied by the user (schedule unchanged).
 - Carney Daily Brief synced on 2026-09-28 from the supplied task definition.

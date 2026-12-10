@@ -1,10 +1,12 @@
 # Ottawa Event Curator
 
-**Purpose:** Curate upcoming Ottawa events, primarily concerts, and Japanese-artist events in the Toronto and Montreal regions, with emphasis on presales and meaningful changes.
+**Purpose:** Curate upcoming Ottawa events (concerts first, then festivals and other notable events), with a dedicated discovery priority for Japanese cultural events in Ottawa and Japanese artists/events in Toronto and Montréal. Emphasizes new announcements, presales and meaningful changes. Target mix (editorial, not quotas): 50% Ottawa live music, 25% other Ottawa events, 15% Japanese events in Ottawa, 10% Japanese events in Toronto/Montréal.
 
-**Inputs:** Current event announcements, presale and ticket information, and previous daily reports for comparison when available.
+**Inputs:** Official venue, promoter, festival, artist and Japanese-community sources (Embassy of Japan in Ottawa, OJCA/OJCC, JETAA Ottawa, university associations); existing event notes and recent reports in `Hoshi-Corp/masaru-obsidian`; that repo's `tools/curator-pipeline/README.md` and collection schema.
 
-**Expected output:** A curated update highlighting meaningful new announcements and changes, including useful presale dates/times and ticket information when available. Excludes hockey, football, and soccer.
+**Expected output:**
+1. A user-facing report: a chronologically sorted table (Date, Event/Artist, Location, Ticket/Presale Status) plus concise highlights. Excludes hockey, football and soccer.
+2. A durable handoff: one JSON envelope (`schema_version: 1`, `kind: "ottawa"`) committed only to `batches/ottawa/YYYY-MM-DD.json` on the `curator-inbox` branch of `Hoshi-Corp/masaru-obsidian`, confirmed by blob readback. GitHub Actions in that repo renders notes and opens PRs; the curator never does.
 
 ## Scheduled deployment
 
@@ -14,4 +16,4 @@
 - **Schedule semantics:** `BYHOUR=9`, timezone `America/Toronto`; no fixed minute specified
 - **Catalog:** [ChatGPT scheduled tasks](../../deployments/chatgpt/scheduled-tasks.md)
 
-The complete task prompt is preserved verbatim in [prompt.md](prompt.md). To reproduce the task, use that prompt with the name and schedule above.
+The complete task prompt is preserved verbatim in [prompt.md](prompt.md) (updated 2026-12-10 to the inbox-handoff version, which replaced the earlier agent-rendered PR flow). To reproduce the task, use that prompt with the name and schedule above.
