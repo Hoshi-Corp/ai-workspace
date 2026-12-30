@@ -4,13 +4,17 @@
   send.py digest.json --dry-run   validate and print the messages, send nothing
   send.py digest.json             send (needs TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID)
 
-Digest: {"date": "YYYY-MM-DD", "note": "optional",
-         "sections": [{"title": "...", "items": [{"title", "url", "source"}]}]}
+Each section is its own Telegram message (more than one only if it is too long).
+
+Digest: {"date": "YYYY-MM-DD",
+         "sections": [{"title": "...", "note": "optional",
+                       "items": [{"title", "url", "source", "comments": "optional link"}]}]}
 """
 import html
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 from urllib.parse import urlsplit
@@ -18,33 +22,18 @@ from urllib.parse import urlsplit
 LIMIT = 4096  # Telegram's cap; counting markup too keeps us safely below it
 
 
-def render(digest):
-    """Return a list of HTML messages, split only between lines."""
-    lines = [f"<b>Jocasta News · {html.escape(digest['date'])}</b>"]
-    seen = set()
-    for section in digest["sections"]:
-        rows = []
-        for item in section["items"]:
-            url = item["url"].strip()
-            parts = urlsplit(url)
-            if parts.scheme not in ("http", "https") or not parts.netloc:
-                raise ValueError(f"bad link for {item['title']!r}: {url!r}")
-            if not parts.path.strip("/") and not parts.query:
-                raise ValueError(f"link is a homepage, not a story: {url}")
-            if url in seen:
-                raise ValueError(f"duplicate link: {url}")
-            seen.add(url)
-            rows.append(
-                f'• <a href="{html.escape(url)}">{html.escape(item["title"].strip())}</a>'
-                f" ({html.escape(item['source'].strip())})"
-            )
-        if rows:
-            lines += ["", f"<b>{html.escape(section['title'])}</b>", *rows]
-    if not seen:
-        raise ValueError("digest has no items")
-    if digest.get("note"):
-        lines += ["", f"<i>{html.escape(digest['note'])}</i>"]
+def check_link(url, title):
+    url = url.strip()
+    parts = urlsplit(url)
+    if parts.scheme not in ("http", "https") or not parts.netloc:
+        raise ValueError(f"bad link for {title!r}: {url!r}")
+    if not parts.path.strip("/") and not parts.query:
+        raise ValueError(f"link is a homepage, not a story: {url}")
+    return url
 
+
+def split(lines):
+    """Join lines into messages under the limit, breaking only between lines."""
     messages, current = [], ""
     for line in lines:
         if len(line) > LIMIT:
@@ -53,7 +42,33 @@ def render(digest):
             messages.append(current.strip())
             current = ""
         current += "\n" + line
-    messages.append(current.strip())
+    return messages + [current.strip()]
+
+
+def render(digest):
+    """Return a list of HTML messages, at least one per non-empty section."""
+    messages, seen = [], set()
+    for section in digest["sections"]:
+        rows = []
+        for item in section["items"]:
+            title = item["title"].strip()
+            url = check_link(item["url"], title)
+            if url in seen:
+                raise ValueError(f"duplicate link: {url}")
+            seen.add(url)
+            row = f'• <a href="{html.escape(url)}">{html.escape(title)}</a> ({html.escape(item["source"].strip())})'
+            comments = item.get("comments")
+            if comments and comments.strip() != url:
+                row += f' · <a href="{html.escape(check_link(comments, title))}">comments</a>'
+            rows.append(row)
+        note = section.get("note")
+        if note:
+            rows += ["", f"<i>{html.escape(note)}</i>"]
+        if rows:
+            header = f"<b>{html.escape(section['title'])}</b> · {html.escape(digest['date'])}"
+            messages += split([header, "", *rows])
+    if not seen:
+        raise ValueError("digest has no items")
     return messages
 
 
@@ -98,6 +113,8 @@ def main(argv):
         print("not sent, missing: " + ", ".join(missing), file=sys.stderr)
         return 3
     for number, message in enumerate(messages, 1):
+        if number > 1:
+            time.sleep(1)  # Telegram allows about one message per second per chat
         try:
             send(token, chat_id, message)
         except RuntimeError as error:

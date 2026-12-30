@@ -32,6 +32,18 @@ class Render(unittest.TestCase):
         with self.assertRaises(ValueError):
             send.render(digest(2, url="https://example.com/same"))
 
+    def test_one_message_per_section(self):
+        data = digest()
+        data["sections"].append({"title": "Science", "note": "Quiet day", "items": [
+            {"title": "T", "url": "https://example.com/z", "source": "HN",
+             "comments": "https://news.ycombinator.com/item?id=1"}]})
+        data["sections"].append({"title": "Empty", "items": []})
+        first, second = send.render(data)
+        self.assertIn("Tech &amp; Cloud", first)
+        self.assertNotIn("Science", first)
+        self.assertIn("Quiet day", second)
+        self.assertIn('item?id=1">comments</a>', second)
+
     def test_rejects_empty(self):
         with self.assertRaises(ValueError):
             send.render(digest(0))
