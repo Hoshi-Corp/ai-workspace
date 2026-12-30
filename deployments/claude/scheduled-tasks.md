@@ -11,6 +11,14 @@ Catalog of recurring scheduled tasks running on Claude for this account. Update 
 - **Connectors used:** Google_Calendar, Pocket, GitHub_MCP, Mermaid_Chart, Zoom_for_Claude, Claude_Code_Remote
 - **Trigger ID:** `trig_01LgMreHHC1Gu7fBpLGoET4H`
 
+### Jocasta News Bot
+- **Schedule:** Daily at 5:45 AM, `America/Toronto` (`CRON_TZ=America/Toronto 45 5 * * *`)
+- **Created:** Dec 29, 2026
+- **Purpose:** Sends a headlines-only news brief with links to Telegram. Replaces the daily news task on ChatGPT Dot.
+- **Definition:** [Workflow overview](../../workflows/jocasta-news-bot/README.md) · [Full prompt](../../workflows/jocasta-news-bot/prompt.md)
+- **Connectors used:** none
+- **Trigger ID:** `trig_01BTvyuQZnqL7SVP4cC2mndg`
+
 ## Notes
 - This list reflects what's actually configured, not aspirational tasks — keep it in sync when tasks change.
 - Last synced: Sep 28, 2026.
