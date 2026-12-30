@@ -17,3 +17,4 @@ See `templates/workflow-template/` for a starting point.
 
 - [Restaurant Curator](restaurant-curator/) — selective Thursday recommendations for culturally distinctive meals in Ottawa and along the Toronto–Montreal corridor.
 - [Ottawa Event Curator](ottawa-event-curator/README.md) — daily event curation for Ottawa and Japanese-artist events in the Toronto and Montreal regions.
+- [Jocasta News Bot](jocasta-news-bot/) — daily headlines-only news brief with links, sent to Telegram.
